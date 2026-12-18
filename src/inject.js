@@ -34,7 +34,7 @@
           if (img.getAttribute('src') === release.image) {
             keep(img, 'src', release.image, banner); img.setAttribute('src', banner);
             const alt = img.getAttribute('alt');
-            keep(img, 'alt', alt, '新增系统操作'); img.setAttribute('alt', '新增系统操作');
+            keep(img, 'alt', alt, release.localizedTitle); img.setAttribute('alt', release.localizedTitle);
           }
           const view = markdown.closest('[data-is-base-view-root]');
           for (const title of view?.querySelectorAll('header span') || []) {

@@ -1,10 +1,16 @@
 # Raycast Windows 汉化
 
-Raycast Windows Simplified Chinese Localization，支持主界面、设置、商店、更新日志和热门插件。非官方项目。
+**Raycast 2.17.1.0 仅支持插件汉化。** 此版本会拒绝旧版主程序汉化的启动配置。若升级后无法启动，请先用原汉化包的“卸载汉化.cmd”恢复。
 
-**适配 Microsoft Store 版 Raycast 2.13.1.0 x64。**
+[下载插件汉化包](https://github.com/zwjtano/raycast-windows-zh-CN/releases/tag/plugins-v1.0.0) · [macOS 版](https://github.com/zwjtano/raycast-macos-zh-CN)
 
-[下载 Windows 版](https://github.com/zwjtano/raycast-windows-zh-CN/releases/latest) · [macOS 版](https://github.com/zwjtano/raycast-macos-zh-CN)
+完整解压，双击“安装插件汉化.cmd”。卸载时双击“卸载插件汉化.cmd”。插件新增或更新后需重新运行安装。
+
+仅处理[支持列表](docs/extensions.md)中已安装插件的部分界面文字。主界面、设置和商店仍为原文。已在 Windows x64 的 Google Search 插件上验证文件替换和恢复。
+
+## 旧版主程序汉化
+
+[2.13.1.0 专用包](https://github.com/zwjtano/raycast-windows-zh-CN/releases/tag/v2.13.1.0-r1) 仅适用于 Microsoft Store 版 Raycast 2.13.1.0 x64。下方说明和截图仅适用于该版。
 
 ## 安装与卸载
 
@@ -36,4 +42,4 @@ Raycast 更新后需使用对应版本的汉化包。本组件使用本机调试
 
 `npm ci` → `npm test` → `npm run build` → `npm run package`
 
-构建需安装上述版本的 Raycast。
+主程序包构建需安装 2.13.1.0。独立插件包使用 node tools/package-plugins.mjs 构建。

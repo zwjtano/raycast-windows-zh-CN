@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+const name='Raycast-Windows-Plugins-zh-CN-v1.0.0',folder='dist/'+name,archive=folder+'.zip';
+fs.mkdirSync(folder+'/bundle',{recursive:true});
+for(const file of ['plugin-patcher.cjs','plugin-transform.cjs','plugin-scopes.cjs','run.cjs'])fs.copyFileSync('src/'+file,folder+'/bundle/'+file);
+for(const [src,dest] of [['src/plugins-only.ps1','setup.ps1'],['translations/extensions.json','bundle/extensions.json'],['node_modules/acorn/dist/acorn.js','bundle/acorn.cjs'],['node_modules/acorn/LICENSE','bundle/Acorn-LICENSE.txt'],['THIRD-PARTY-NOTICES.md','THIRD-PARTY-NOTICES.md']])fs.copyFileSync(src,folder+'/'+dest);
+const dict=Object.assign({},...['zh-CN','windows','plugins-windows','store'].map(n=>JSON.parse(fs.readFileSync('translations/'+n+'.json','utf8'))));
+fs.writeFileSync(folder+'/bundle/plugin-dictionary.json',JSON.stringify(dict));
+for(const [label,mode] of [['安装插件汉化','apply'],['卸载插件汉化','restore']])fs.writeFileSync(folder+'/'+label+'.cmd','@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup.ps1" -Action '+mode+'\r\npause\r\n','ascii');
+execFileSync('powershell.exe',['-NoProfile','-Command',"Compress-Archive -LiteralPath '"+folder+"' -DestinationPath '"+archive+"' -Force"]);
+const digest=createHash('sha256').update(fs.readFileSync(archive)).digest('hex');
+fs.writeFileSync(archive+'.sha256',digest+'  '+name+'.zip\n');console.log(digest);

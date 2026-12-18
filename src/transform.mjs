@@ -34,8 +34,15 @@ export function translateSource(source, dictionary) {
   }
   walk(ast);
   const unique = [...new Map(edits.map(e => [e.start, e])).values()].sort((a, b) => b.start - a.start);
-  let output = source;
-  for (const e of unique) output = output.slice(0, e.start) + e.replacement + output.slice(e.end);
+  const chunks = [];
+  let cursor = source.length;
+  for (const e of unique) {
+    if (e.end > cursor) throw new Error('Overlapping display edits');
+    chunks.push(source.slice(e.end, cursor), e.replacement);
+    cursor = e.start;
+  }
+  chunks.push(source.slice(0, cursor));
+  const output = chunks.reverse().join('');
   parse(output, options);
   return { output, edits: unique };
 }
